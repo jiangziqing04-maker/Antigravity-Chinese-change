@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Antigravity make great</string>
+    <string name="accessibility_service_label">Antigravity make great 汉化与美学插件</string>
+    <string name="accessibility_service_description">仅作用于官方 Google Antigravity（com.google.android.apps.antigravity）。零联网权限，免 Root 提供实时像素级汉化覆盖、代码/Diff 免疫保护、悬浮球手势与智能体边缘流光提示。</string>
+</resources>

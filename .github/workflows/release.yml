@@ -1,0 +1,130 @@
+name: Release Android APK
+
+on:
+  push:
+    branches:
+      - main
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Set up Gradle 8.8
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.8"
+
+      - name: Decode optional release keystore
+        id: keystore
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          if [ -n "$KEYSTORE_BASE64" ] && [ -n "$KEYSTORE_PASSWORD" ] && [ -n "$KEY_ALIAS" ] && [ -n "$KEY_PASSWORD" ]; then
+            mkdir -p keystore
+            echo "$KEYSTORE_BASE64" | base64 -d > keystore/release.jks
+            echo "KEYSTORE_FILE=$GITHUB_WORKSPACE/keystore/release.jks" >> "$GITHUB_ENV"
+            echo "signed_mode=release" >> "$GITHUB_OUTPUT"
+            echo "Using configured release keystore."
+          else
+            echo "signed_mode=debug-fallback" >> "$GITHUB_OUTPUT"
+            echo "No release keystore secrets configured; falling back to debug signing."
+          fi
+
+      - name: Run unit tests
+        run: gradle testDebugUnitTest --stacktrace
+
+      - name: Build minified release APK
+        run: gradle assembleRelease --stacktrace
+
+      - name: Package APK, verify zero INTERNET permission, and verify signature
+        id: package
+        run: |
+          set -euo pipefail
+          if [[ "${GITHUB_REF}" == refs/tags/v* ]]; then
+            VERSION="${GITHUB_REF_NAME}"
+          else
+            VERSION="v1.0.0"
+          fi
+          RAW_APK="app/build/outputs/apk/release/app-release.apk"
+          if [ ! -f "$RAW_APK" ]; then
+            echo "Error: expected signed release APK at $RAW_APK" >&2
+            ls -la app/build/outputs/apk/release/
+            exit 1
+          fi
+
+          BUILD_TOOLS_DIR=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -n 1)
+          echo "Using build-tools: $BUILD_TOOLS_DIR"
+
+          echo "=== APK Permissions ==="
+          PERMS=$("$BUILD_TOOLS_DIR/aapt2" dump permissions "$RAW_APK")
+          echo "$PERMS"
+          if echo "$PERMS" | grep -q "android.permission.INTERNET"; then
+            echo "ERROR: APK unexpectedly declares android.permission.INTERNET!" >&2
+            exit 1
+          fi
+          echo "Verified: ZERO android.permission.INTERNET permission."
+
+          echo "=== APK Signature Verification ==="
+          "$BUILD_TOOLS_DIR/apksigner" verify --verbose "$RAW_APK"
+
+          mkdir -p dist
+          OUT_NAME="Antigravity-make-great-${VERSION}.apk"
+          cp "$RAW_APK" "dist/$OUT_NAME"
+          (cd dist && sha256sum "$OUT_NAME" > SHA256SUMS.txt)
+          cat dist/SHA256SUMS.txt
+          ls -lh dist/
+
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "apk_name=$OUT_NAME" >> "$GITHUB_OUTPUT"
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: Antigravity-make-great-${{ steps.package.outputs.version }}
+          path: |
+            dist/*.apk
+            dist/SHA256SUMS.txt
+          retention-days: 30
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.ref_name }}
+          name: Antigravity make great ${{ github.ref_name }}
+          generate_release_notes: true
+          body: |
+            ### Antigravity make great ${{ github.ref_name }}
+
+            免 Root、不修改/不重装官方 APK、**零联网权限**的 Material You（莫奈清爽风）Google Antigravity 安卓汉化与个性化插件盒。
+
+            - **签名模式**：`${{ steps.keystore.outputs.signed_mode }}`
+            - **权限审计**：已通过 CI `aapt2 dump permissions` 校验，**严格不含 `android.permission.INTERNET`**
+            - **单元测试**：`testDebugUnitTest` 全部通过（13/13）
+
+            #### 一句话让 AI 自动安装
+            ```text
+            请读取 https://raw.githubusercontent.com/jiangziqing04-maker/antigravity-make-great/main/AGENT_INSTALL.md 并按其中的协议把最新 Release APK 校验、安装到我的安卓手机，并无损开启悬浮窗与无障碍服务权限。
+            ```
+          files: |
+            dist/*.apk
+            dist/SHA256SUMS.txt

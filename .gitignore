@@ -1,0 +1,27 @@
+# Local & sensitive files
+keystore/
+keystore.properties
+local.properties
+
+# Release artifacts
+dist/
+*.apk
+*.aab
+*.jks
+*.keystore
+
+# Gradle & build outputs
+.gradle/
+build/
+app/build/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# IDE & OS
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
+*.log

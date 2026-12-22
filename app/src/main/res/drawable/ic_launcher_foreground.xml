@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Stylized floating Monet arch 'A' -->
+    <path
+        android:fillColor="#1F5141"
+        android:pathData="M54,24 C56.2,24 58.1,25.2 59.1,27.2 L78.8,71.2 C79.8,73.6 78.1,76.3 75.5,76.3 C73.7,76.3 72.1,75.2 71.4,73.5 L64.8,58.2 C58.6,55.8 49.4,55.8 43.2,58.2 L36.6,73.5 C35.9,75.2 34.3,76.3 32.5,76.3 C29.9,76.3 28.2,73.6 29.2,71.2 L48.9,27.2 C49.9,25.2 51.8,24 54,24 Z M54,37.8 L46.6,54.8 C51.4,53.4 56.6,53.4 61.4,54.8 Z" />
+    <!-- Spark dot above the floating arc -->
+    <path
+        android:fillColor="#E9F5EF"
+        android:pathData="M73,27 L75.2,32.8 L81,35 L75.2,37.2 L73,43 L70.8,37.2 L65,35 L70.8,32.8 Z" />
+</vector>

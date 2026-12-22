@@ -1,0 +1,29 @@
+[
+  {
+    "id": "monet_mist",
+    "name": "莫奈晨雾",
+    "description": "柔和动态壁纸取色磨砂胶囊，轻盈通透，默认开启边缘呼吸流光。",
+    "skin": "MONET_MIST",
+    "overlayOpacity": 0.94,
+    "edgeGlowEnabled": true,
+    "eyeCareMode": "NONE"
+  },
+  {
+    "id": "native_seamless",
+    "name": "原生无痕融合",
+    "description": "高不透明度无边框贴合原版背景，尽量减少遮罩存在感。",
+    "skin": "NATIVE_SEAMLESS",
+    "overlayOpacity": 0.99,
+    "edgeGlowEnabled": false,
+    "eyeCareMode": "NONE"
+  },
+  {
+    "id": "bilingual_badge",
+    "name": "双语轻角标",
+    "description": "译文下方附带轻量英文角标，搭配暖纸护眼模式，适合对照阅读。",
+    "skin": "BILINGUAL_BADGE",
+    "overlayOpacity": 0.90,
+    "edgeGlowEnabled": true,
+    "eyeCareMode": "WARM_PAPER"
+  }
+]
