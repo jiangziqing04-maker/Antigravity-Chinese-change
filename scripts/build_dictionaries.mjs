@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Builds built-in Simplified Chinese (builtin_zh_cn.json) and Traditional Chinese
- * (builtin_zh_tw.json) dictionaries for Antigravity make great by merging:
+ * (builtin_zh_tw.json) dictionaries for Antigravity Chinese change by merging:
  *   1. antigravity-cn-community/Antigravity-Chinese-Localization (MIT)
  *   2. qqxpee/antigravity2-cn (MIT)
  *   3. Curated Antigravity Android mobile high-frequency UI entries

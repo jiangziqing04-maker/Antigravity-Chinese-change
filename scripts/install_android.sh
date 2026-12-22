@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-REPO="jiangziqing04-maker/antigravity-make-great"
-PKG="com.antigravity.makegreat"
+REPO="jiangziqing04-maker/Antigravity-Chinese-change"
+PKG="com.antigravity.chinesechange"
 SVC="$PKG/$PKG.core.host.AgAccessibilityService"
 
 if ! command -v adb >/dev/null 2>&1; then
@@ -72,6 +72,6 @@ fi
 adb shell settings put secure enabled_accessibility_services "$NEXT"
 adb shell settings put secure accessibility_enabled 1
 
-echo "Launching Antigravity make great ..."
+echo "Launching Antigravity Chinese change ..."
 adb shell am start -n "$PKG/.ui.MainActivity" >/dev/null
 echo "Done! Installed and configured $PKG successfully."

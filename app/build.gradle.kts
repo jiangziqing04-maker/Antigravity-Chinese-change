@@ -22,11 +22,11 @@ val hasReleaseSigning = resolvedKeystorePath != null &&
     !(System.getenv("KEY_PASSWORD") ?: localKeystoreProps.getProperty("keyPassword")).isNullOrBlank()
 
 android {
-    namespace = "com.antigravity.makegreat"
+    namespace = "com.antigravity.chinesechange"
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "com.antigravity.makegreat"
+        applicationId = "com.antigravity.chinesechange"
         minSdk = 29
         targetSdk = 35
         versionCode = 10000

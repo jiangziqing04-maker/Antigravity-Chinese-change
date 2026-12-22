@@ -1,7 +1,7 @@
 $ErrorActionPreference = "Stop"
 
-$Repo = "jiangziqing04-maker/antigravity-make-great"
-$Pkg = "com.antigravity.makegreat"
+$Repo = "jiangziqing04-maker/Antigravity-Chinese-change"
+$Pkg = "com.antigravity.chinesechange"
 $Svc = "$Pkg/$Pkg.core.host.AgAccessibilityService"
 
 if (-not (Get-Command adb -ErrorAction SilentlyContinue)) {
@@ -13,12 +13,12 @@ if (-not $Devices) {
     throw "No authorized Android device found via 'adb devices'."
 }
 
-$TempDir = Join-Path $env:TEMP ("antigravity-make-great-" + [Guid]::NewGuid().ToString("N"))
+$TempDir = Join-Path $env:TEMP ("Antigravity-Chinese-change-" + [Guid]::NewGuid().ToString("N"))
 New-Item -ItemType Directory -Path $TempDir | Out-Null
 
 try {
     Write-Host "Fetching latest release metadata from $Repo ..."
-    $Release = Invoke-RestMethod -Uri "https://api.github.com/repos/$Repo/releases/latest" -Headers @{ "User-Agent" = "antigravity-make-great-installer" }
+    $Release = Invoke-RestMethod -Uri "https://api.github.com/repos/$Repo/releases/latest" -Headers @{ "User-Agent" = "Antigravity-Chinese-change-installer" }
     $ApkAsset = $Release.assets | Where-Object { $_.name -like "*.apk" } | Select-Object -First 1
     $SumAsset = $Release.assets | Where-Object { $_.name -eq "SHA256SUMS.txt" } | Select-Object -First 1
 
@@ -64,7 +64,7 @@ try {
     adb shell settings put secure enabled_accessibility_services $Next
     adb shell settings put secure accessibility_enabled 1
 
-    Write-Host "Launching Antigravity make great ..."
+    Write-Host "Launching Antigravity Chinese change ..."
     adb shell am start -n "$Pkg/.ui.MainActivity" | Out-Null
     Write-Host "Done! Installed and configured $Pkg successfully."
 } finally {

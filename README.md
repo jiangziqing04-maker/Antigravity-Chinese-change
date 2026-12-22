@@ -1,8 +1,8 @@
-# Antigravity make great
+# Antigravity Chinese change
 
 免 Root、不修改/不重装官方 APK、**零联网权限**的 Material You（莫奈清爽风）Google Antigravity 安卓端汉化与个性化插件盒。
 
-> **目标应用**：`com.google.android.apps.antigravity` · **插件包名**：`com.antigravity.makegreat` · **Android 10+（API 29+）**
+> **目标应用**：`com.google.android.apps.antigravity` · **插件包名**：`com.antigravity.chinesechange` · **Android 10+（API 29+）**
 
 ---
 
@@ -11,7 +11,7 @@
 把下面这句话直接发给你的本地 AI 助手（Antigravity / Codex / Claude Code 等），它会按协议自动完成下载、校验、安装与无损开启无障碍权限：
 
 ```text
-请读取 https://raw.githubusercontent.com/jiangziqing04-maker/antigravity-make-great/main/AGENT_INSTALL.md 并按其中的协议把最新 Release APK 校验、安装到我的安卓手机，并无损开启悬浮窗与无障碍服务权限。
+请读取 https://raw.githubusercontent.com/jiangziqing04-maker/Antigravity-Chinese-change/main/AGENT_INSTALL.md 并按其中的协议把最新 Release APK 校验、安装到我的安卓手机，并无损开启悬浮窗与无障碍服务权限。
 ```
 
 ---
@@ -30,10 +30,10 @@
 
 ## 手动安装步骤
 
-1. 前往 [Releases](https://github.com/jiangziqing04-maker/antigravity-make-great/releases/latest) 下载最新的 `Antigravity-make-great-v*.apk` 与 `SHA256SUMS.txt`。
+1. 前往 [Releases](https://github.com/jiangziqing04-maker/Antigravity-Chinese-change/releases/latest) 下载最新的 `Antigravity-Chinese-change-v*.apk` 与 `SHA256SUMS.txt`。
 2. （可选）校验 SHA-256 哈希一致后安装 APK。
-3. 打开 **Antigravity make great**，在「首页」依次开启：
-   - **无障碍服务**（系统设置 → 无障碍 → `Antigravity make great`）
+3. 打开 **Antigravity Chinese change**，在「首页」依次开启：
+   - **无障碍服务**（系统设置 → 无障碍 → `Antigravity Chinese change`）
    - **悬浮窗权限**（用于悬浮球与快捷面板）
 4. 点击「启动 Antigravity」即可体验。
 
@@ -41,11 +41,11 @@
 
 - **macOS / Linux**：
   ```bash
-  curl -fsSL https://raw.githubusercontent.com/jiangziqing04-maker/antigravity-make-great/main/scripts/install_android.sh | bash
+  curl -fsSL https://raw.githubusercontent.com/jiangziqing04-maker/Antigravity-Chinese-change/main/scripts/install_android.sh | bash
   ```
 - **Windows PowerShell**：
   ```powershell
-  irm https://raw.githubusercontent.com/jiangziqing04-maker/antigravity-make-great/main/scripts/install_android.ps1 | iex
+  irm https://raw.githubusercontent.com/jiangziqing04-maker/Antigravity-Chinese-change/main/scripts/install_android.ps1 | iex
   ```
 
 ---

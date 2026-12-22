@@ -20,5 +20,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "AntigravityMakeGreat"
+rootProject.name = "AntigravityChineseChange"
 include(":app")

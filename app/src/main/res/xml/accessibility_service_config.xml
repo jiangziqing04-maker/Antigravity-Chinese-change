@@ -7,4 +7,4 @@
     android:description="@string/accessibility_service_description"
     android:notificationTimeout="80"
     android:packageNames="com.google.android.apps.antigravity"
-    android:settingsActivity="com.antigravity.makegreat.ui.MainActivity" />
+    android:settingsActivity="com.antigravity.chinesechange.ui.MainActivity" />
