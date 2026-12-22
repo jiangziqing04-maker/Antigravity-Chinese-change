@@ -188,7 +188,7 @@ class DictionaryEngine(
 
     companion object {
         private val CJK_REGEX = Regex("[\\u4E00-\\u9FFF\\u3040-\\u30FF\\uAC00-\\uD7AF]")
-        private val ONLY_NUM_PUNCT_REGEX = Regex("^[\\d\\s\\p{Punct}\\p{Symbol}]+$")
+        private val ONLY_NUM_PUNCT_REGEX = Regex("^[\\d\\s\\p{P}\\p{S}]+$")
         private val ASCII_LETTER_REGEX = Regex("[A-Za-z]")
         private val MULTI_SPACE_REGEX = Regex("\\s+")
 
@@ -228,7 +228,7 @@ class DictionaryEngine(
         fun normalizeKey(value: String): String {
             return collapseSpaces(value)
                 .lowercase(Locale.ROOT)
-                .replace('…', '.')
+                .replace("…", "...")
                 .removeSuffix("...")
                 .trim()
         }
