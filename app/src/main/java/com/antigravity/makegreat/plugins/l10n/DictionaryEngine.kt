@@ -75,7 +75,7 @@ class DictionaryEngine(
         if (WINDOWS_PATH_REGEX.containsMatchIn(text)) return true
 
         // Unified diff lines or hunk headers
-        if (DIFF_HEADER_REGEX.matches(text)) return true
+        if (DIFF_HEADER_REGEX.containsMatchIn(text)) return true
         if ((text.startsWith("+ ") || text.startsWith("- ")) && CODE_TOKEN_REGEX.containsMatchIn(text)) {
             return true
         }
